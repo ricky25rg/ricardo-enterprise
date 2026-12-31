@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es-419">
+<head>
+<meta charset="utf-8">
+<title>Ricardo Enterprise</title>
+<meta name="claude:search" content="Landing page con video de ventas (VSL) de una agencia de crecimiento para infoproductores. La persona mira el video, llena una solicitud y elige un horario para una llamada. Incluye una calculadora de ventas, preguntas frecuentes y textos legales. Fondo naranja, amarillo y negro.">
+<meta name="description" content="Agencia de crecimiento para infoproductores que ya venden entre $2,000 y $5,000 al mes y quieren llegar a $10,000.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="band">
+  <a class="logo" href="#inicio" aria-label="Ricardo Enterprise, inicio">
+    <svg viewBox="0 0 30 30" width="30" height="30" aria-hidden="true"><path d="M0 20h9v10H0zM10.5 11h9v19h-9zM21 0h9v30h-9z"/></svg>
+    Ricardo Enterprise</a>
+  <a class="btn" href="#inicio" data-go>Ver el video</a>
+</header>
+
+<main id="main">
+<section class="band hero" id="inicio">
+  <div class="intro">
+    <h1>Tu infoproducto ya vende. Vamos por $10,000 al mes en 3 meses.</h1>
+    <p>Somos una agencia de crecimiento para infoproductores que hoy facturan entre $2,000 y $5,000 mensuales. Mira el video y descubre cómo trabajamos.</p>
+  </div>
+
+  <div class="stage" id="stage" tabindex="-1" aria-live="polite">
+    <div data-step="video">
+      <div class="player" id="player">
+        <button id="play" type="button" aria-label="Reproducir el video">
+          <svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path fill="#161210" d="M0 0h800v450H0z"/>
+            <path fill="#7d2307" d="M60 350h200v100H60z"/><path fill="#a33310" d="M60 350l26-22h200l-26 22z"/><path fill="#4d1504" d="M260 350l26-22v122h-26z"/>
+            <path fill="#ff5a26" d="M300 268h200v182H300z"/><path fill="#ff8a62" d="M300 268l26-22h200l-26 22z"/><path fill="#b93a10" d="M500 268l26-22v204h-26z"/>
+            <path fill="#ffe04a" d="M540 110h200v340H540z"/><path fill="#fff2a6" d="M540 110l26-22h200l-26 22z"/><path fill="#c9a91c" d="M740 110l26-22v362h-26z"/>
+            <g font-family="Archivo,Arial,sans-serif" font-weight="800" font-size="38"><text x="78" y="402" fill="#fff">$2,000</text><text x="318" y="322" fill="#161210">$5,000</text><text x="553" y="166" fill="#161210">$10,000</text></g>
+          </svg>
+          <span class="tri"><svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true"><path fill="#161210" d="M6 3l16 9-16 9z"/></svg></span>
+        </button>
+      </div>
+      <div class="under">
+        <p id="gate">El formulario se abre cuando termines el video.</p>
+        <button class="btn" id="open" type="button" disabled>Llenar el formulario</button>
+      </div>
+    </div>
+
+    <form data-step="form" id="form" hidden>
+      <h2>Cuéntanos de tu negocio</h2>
+      <div class="fields">
+        <label>Nombre<input id="nombre" name="nombre" autocomplete="name" required maxlength="100"></label>
+        <label>Correo<input id="correo" name="correo" type="email" autocomplete="email" required maxlength="150"></label>
+        <label>WhatsApp, con código de país<input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" placeholder="+52 555 555 0100" required pattern="[+0-9 \(\)\-]{8,22}" title="Escribe tu número con código de país"></label>
+        <label>Instagram o sitio web<input id="web" name="web" maxlength="200" required></label>
+        <label>¿Qué vendes?<select id="vende" name="vende" required>
+          <option value="">Elige una opción</option><option value="curso">Cursos o programas</option><option value="mentoria">Mentorías o asesorías grupales</option><option value="membresia">Membresía o comunidad</option><option value="digital">Ebooks, plantillas u otro digital</option><option value="fisico">Productos físicos</option><option value="otro">Otro tipo de negocio</option></select></label>
+        <label>¿Cuánto vendes al mes, en dólares?<select id="ingresos" name="ingresos" required>
+          <option value="">Elige una opción</option><option value="0">Todavía no vendo</option><option value="menos-2000">Menos de $2,000</option><option value="2000-5000">Entre $2,000 y $5,000</option><option value="5000-10000">Entre $5,000 y $10,000</option><option value="mas-10000">Más de $10,000</option></select></label>
+        <label class="wide">¿Qué te está frenando para vender más?<textarea id="freno" name="freno" rows="3" required maxlength="1000"></textarea></label>
+        <label class="wide check"><input id="acepto" type="checkbox" required><span>Acepto que me contacten sobre mi solicitud y leí el <a href="#privacidad">aviso de privacidad</a>.</span></label>
+      </div>
+      <p class="err" id="err" role="alert" hidden></p>
+      <button class="btn" id="send">Continuar al calendario</button>
+    </form>
+
+    <div data-step="agenda" hidden>
+      <h2>Elige tu horario</h2>
+      <div id="cal"></div>
+    </div>
+
+    <div data-step="no" class="msg" hidden>
+      <h2>Por ahora no somos la agencia para ti</h2>
+      <p id="why"></p>
+      <p>No enviamos ni guardamos tus respuestas.</p>
+      <button class="btn" id="back" type="button">Corregir mis respuestas</button>
+    </div>
+
+    <div data-step="fin" class="msg" hidden>
+      <h2 id="finT"></h2><p id="finP"></p>
+    </div>
+  </div>
+
+  <ol class="steps" id="steps">
+    <li aria-current="step">Mira el video</li><li>Llena el formulario</li><li>Elige tu horario</li>
+  </ol>
+  <p class="fine">Los $10,000 mensuales son la meta de trabajo, no un ingreso asegurado. El resultado depende de tu oferta, tu mercado y tu ejecución.</p>
+</section>
+
+<section class="band calc">
+  <div>
+    <h2>No necesitas ser viral. Necesitas estas ventas.</h2>
+    <p>Mueve los controles con tus números y mira qué te separa de los $10,000.</p>
+    <label for="precio">Precio de tu producto <output id="precioO"></output></label>
+    <input type="range" id="precio" min="20" max="1000" step="10" value="150">
+    <label for="hoy">Lo que facturas al mes <output id="hoyO"></output></label>
+    <input type="range" id="hoy" min="2000" max="5000" step="100" value="3500">
+  </div>
+  <div>
+    <p class="big"><strong id="faltan"></strong> <span id="faltanT"></span></p>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <p class="key"><span><i class="on"></i><b id="ya"></b></span><span><i></i><b id="mas"></b></span></p>
+  </div>
+</section>
+
+<section class="band fit">
+  <div>
+    <h2>Es para ti si</h2>
+    <ul><li>Vendes cursos, mentorías, membresías u otro producto digital.</li><li>Facturas entre $2,000 y $5,000 al mes.</li><li>Ya probaste hacerte viral y las vistas no se volvieron ventas.</li></ul>
+  </div>
+  <div>
+    <h2>No es para ti si</h2>
+    <ul><li>Tu negocio todavía no vende.</li><li>Vendes productos físicos.</li><li>Buscas seguidores más que clientes.</li></ul>
+  </div>
+</section>
+
+<section class="band plan">
+  <h2>Tres meses con un solo objetivo: vender más de lo que ya funciona</h2>
+  <ol>
+    <li><small>Mes 1</small><h3>Oferta</h3><p>Revisamos qué vendes, a quién y a qué precio. Encontramos dónde se pierden las ventas y corregimos el mensaje.</p></li>
+    <li><small>Mes 2</small><h3>Sistema de venta</h3><p>Ordenamos el camino desde que alguien te descubre hasta que paga, para que no dependas de la suerte de una publicación.</p></li>
+    <li><small>Mes 3</small><h3>Escala</h3><p>Ponemos más esfuerzo en lo que los números demuestran que funciona y dejamos lo que no.</p></li>
+  </ol>
+</section>
+
+<section class="band faq">
+  <h2>Preguntas frecuentes</h2>
+  <div>
+    <details open><summary>¿Garantizan los $10,000 al mes?</summary><p>No. Es la meta con la que armamos el plan, y nadie serio puede asegurarte un ingreso. En la llamada te decimos si la vemos alcanzable con tus números.</p></details>
+    <details><summary>¿Necesito muchos seguidores?</summary><p>No es un requisito. Lo que sí necesitas es un infoproducto que ya tenga compradores.</p></details>
+    <details><summary>¿Qué los hace distintos de otra agencia?</summary><p>Trabajamos solo con infoproductores que ya venden, y medimos el avance en ventas, no en vistas.</p></details>
+    <details><summary>¿Cuánto cuesta?</summary><p>Hablamos de la inversión en la llamada, después de revisar tu caso. Agendarla no te obliga a contratar.</p></details>
+    <details><summary>¿Qué pasa en la llamada?</summary><p>Repasamos tus respuestas y tus números, vemos si podemos ayudarte y, si es así, te explicamos cómo sería trabajar juntos.</p></details>
+  </div>
+</section>
+
+<section class="band last">
+  <h2>El siguiente paso es el video</h2>
+  <a class="btn" href="#inicio" data-go>Ver el video</a>
+</section>
+</main>
+
+<article class="band legal" id="privacidad" hidden>
+  <a href="#inicio">Volver al inicio</a>
+  <h1>Aviso de privacidad</h1>
+  <p>Última actualización: 30 de diciembre de 2026</p>
+  <h2>Quién es responsable</h2><p>Ricardo Enterprise. Responsable legal: <span data-c="responsable"></span>. País: <span data-c="pais"></span>. Contacto: <span data-c="correo"></span>.</p>
+  <h2>Qué datos pedimos</h2><p>Nombre, correo, WhatsApp, Instagram o sitio web, tipo de negocio, rango de ventas mensuales y lo que nos cuentes en el formulario. Si agendas una llamada, también la fecha y la hora.</p>
+  <h2>Para qué los usamos</h2><p>Para evaluar tu solicitud, contactarte sobre ella y preparar la llamada. Los tratamos con tu consentimiento, que puedes retirar cuando quieras. No vendemos tus datos.</p>
+  <h2>Con quién los compartimos</h2><p>Con los proveedores que hacen funcionar el sitio: alojamiento, formulario, calendario y video. Pueden procesar datos en otros países y tienen sus propias políticas. También los entregaremos si una autoridad competente lo exige.</p>
+  <h2>Cuánto tiempo los guardamos</h2><p>Hasta 12 meses después del último contacto si no llegas a ser cliente, salvo que pidas borrarlos antes o la ley exija otro plazo.</p>
+  <h2>Tus derechos</h2><p>Puedes pedir acceso, corrección, eliminación o copia de tus datos, y oponerte a su uso. Escríbenos al contacto de arriba. También puedes acudir a la autoridad de protección de datos de tu país.</p>
+  <h2>Cookies y almacenamiento</h2><p>Esta página guarda en tu navegador si ya viste el video, para no pedírtelo de nuevo. No usa cookies publicitarias propias. Las tipografías se cargan desde Google Fonts, y el video y el calendario pueden usar cookies de sus proveedores.</p>
+</article>
+
+<article class="band legal" id="terminos" hidden>
+  <a href="#inicio">Volver al inicio</a>
+  <h1>Términos y descargo de resultados</h1>
+  <p>Última actualización: 30 de diciembre de 2026</p>
+  <h2>Uso del sitio</h2><p>Este sitio presenta los servicios de Ricardo Enterprise y permite solicitar una llamada. Debes ser mayor de edad y dar información verdadera.</p>
+  <h2>Resultados e ingresos</h2><p>Las cifras de esta página, incluidos los $10,000 mensuales en 3 meses, son metas y ejemplos. No son una promesa, una garantía ni el resultado típico. Todo negocio implica riesgo, y tu resultado depende de tu oferta, mercado, experiencia, inversión y ejecución. La calculadora hace una división simple y no predice ventas.</p>
+  <h2>Solicitudes y llamadas</h2><p>Enviar el formulario o agendar no crea una relación comercial ni obliga a contratar. Podemos rechazar solicitudes que no correspondan a nuestro servicio.</p>
+  <h2>Contratación</h2><p>El alcance, el precio, los pagos, la cancelación y los reembolsos se definen en un contrato aparte. Si ese contrato contradice esta página, prevalece el contrato.</p>
+  <h2>Contenido</h2><p>Los textos, el video y el diseño pertenecen a Ricardo Enterprise o se usan con permiso. No puedes copiarlos con fines comerciales sin autorización.</p>
+  <h2>Terceros</h2><p>Este sitio no pertenece a Meta, Google ni YouTube, ni está avalado por ellos.</p>
+  <h2>Ley aplicable y contacto</h2><p>Aplican las leyes de: <span data-c="pais"></span>, sin afectar los derechos que te correspondan como consumidor. Contacto: <span data-c="correo"></span>.</p>
+</article>
+
+<footer class="band">
+  <span>© 2026 Ricardo Enterprise</span>
+  <nav aria-label="Legal"><a href="#privacidad">Aviso de privacidad</a><a href="#terminos">Términos y descargo de resultados</a></nav>
+</footer>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
